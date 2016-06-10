@@ -1,3 +1,3 @@
 Welcome to the Punity wiki!
 
-[[API Documentation|APIDocumentation]]
+[[API Documentation|API Documentation]]
