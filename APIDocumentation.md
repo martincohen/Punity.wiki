@@ -1,5 +1,5 @@
 ## Memory
-### `void *virtual_reserve(void* ptr, u32 size);`
+- **`void *virtual_reserve(void* ptr, u32 size);`**
 ### `void *virtual_commit(void *ptr, u32 size);`
 
 - `void virtual_decommit(void *ptr, u32 size);`
