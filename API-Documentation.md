@@ -90,5 +90,11 @@ Restores the state of the `state.bank` to the state when the `bank_begin` was ca
 
 File I/O provides two convenience functions to read and write binary files.
 
-- `void *file_read(const char *path, size_t *size)`
-- `bool file_write(const char *path, void *ptr, size_t size)`
+#### `void *file_read(Bank *bank, const char *path, size_t *size)`
+
+Reads binary file and adds it to `bank`. The data should be freed with `bank_pop`.
+If `bank` is `0`, then it'll use `malloc` to allocate the memory and the data should be freed with `free`.
+
+#### `bool file_write(const char *path, void *ptr, size_t size)`
+
+Writes memory block at `ptr` of given `size` to the file at `path`.
