@@ -98,3 +98,67 @@ If `bank` is `0`, then it'll use `malloc` to allocate the memory and the data sh
 #### `bool file_write(const char *path, void *ptr, size_t size)`
 
 Writes memory block at `ptr` of given `size` to the file at `path`.
+
+## Graphics
+
+### `Color`
+
+Color is a struct holding 8-bits per red, green, blue and alpha channels. The ordering of the channels is platform specific and can be customized with `PUN_COLOR_CHANNELS`. This ordering is used to skip the step of reshifting each color when blitting to screen. This functionality will probably change when platform support emerge.
+
+Punity uses 8-bit indexed colors with palette stored in `CORE->canvas.palette`, each entry in the palette is `Color`. In the palette 3 colors indexes are considered special:
+
+- `0` is used for **transparent** color `(r=0, g=0, b=0, a=0)` and is reserved; internal algorithms count with this setup.
+- `1` is used for **black** color `(r=0, g=0, b=0, a=255)` it's recommended but not used internally.
+- `2` is used for **white** color `(r=255, g=255, b=255, a=255)` it's recommended but not used internally.
+
+#### `Color color_make(u8 r, u8 g, u8 b, u8 a)`
+
+Sets up a color struct.
+
+#### `Color color_lerp(Color from, Color to, f32 t)`
+
+Returns new color that is in distance `t` (0..1) between `from` and `to` colors.
+
+### `Rect`
+
+A struct holding 4 integer coordinates of an axis-aligned rectangle.
+
+#### `Rect rect_make(i32 min_x, i32 min_y, i32 max_x, i32 max_y)`
+#### `Rect rect_make_size(i32 x, i32 y, i32 w, i32 h)`
+#### `Rect rect_make_centered(i32 x, i32 y, i32 w, i32 h)`
+#### `bool rect_contains_point(Rect *rect, i32 x, i32 y)`
+#### `rect_tr(r, tx, ty)`
+#### `rect_width(r)`
+#### `rect_height(r)`
+
+### `Bitmap`
+
+#### `void bitmap_init(Bitmap *bitmap, i32 width, i32 height, void *pixels, int type)`
+#### `void bitmap_clear(Bitmap *bitmap, u8 color)`
+#### `void bitmap_save_raw(Bitmap *bitmap, FILE *file)`
+Not implemented yet.
+#### `void bitmap_load_raw(Bitmap *bitmap, FILE *file)`
+Not implemented yet.
+
+#### `void bitmap_load(Bitmap *bitmap, const char *path)`
+Requires `stb_image.h`
+#### `void bitmap_load_resource(Bitmap *bitmap, const char *resource_name)`
+Requires `stb_image.h`
+
+### `Canvas`
+
+#### `void canvas_clear(u8 color)`
+#### `void clip_set(Rect rect)`
+#### `void clip_reset()`
+#### `bool clip_check()`
+
+### Drawing
+
+#### `void rect_draw(Rect rect, u8 color)`
+#### `void rect_draw_push(Rect rect, u8 color, i32 z)`
+#### `void bitmap_draw(Bitmap *bitmap, i32 x, i32 y, i32 pivot_x, i32 pivot_y, Rect *bitmap_rect, u32 flags, u8 color)`
+#### `void bitmap_draw(Bitmap *bitmap, i32 x, i32 y, i32 pivot_x, i32 pivot_y, Rect *bitmap_rect, u32 flags, u8 color, i32 z)`
+
+#### `void text_draw(const char *text, i32 x, i32 y, u8 color)`
+#### `void text_draw_push(const char *text, i32 x, i32 y, u8 color, i32 z)`
+
