@@ -2,23 +2,23 @@
 
 ## Virtual memory (low-level)
 
-#### `void *virtual_reserve(void* ptr, u32 size);`
+#### `void *virtual_reserve(void* ptr, u32 size)`
 
 Reserves virtual memory of given `size`. If pointer `ptr` is not `0`, it'll try to allocate the memory at given address. Reserve is protected with `ASSERT`. The reserved memory cannot be used, you need to call `virtual_commit` to be able to use it.
 
-#### `void *virtual_commit(void *ptr, u32 size);`
+#### `void *virtual_commit(void *ptr, u32 size)`
 
 Marks a portion of reserved memory (see `virtual_reserve`) of given `size` (lower or equal to reserved size) for use.
 
-#### `void virtual_decommit(void *ptr, u32 size);`
+#### `void virtual_decommit(void *ptr, u32 size)`
 
 Marks a portion of commited memory (see `virtual_commit`) of given `size` as not used (but still reserved).
 
-#### `void virtual_free(void *ptr, u32 size);`
+#### `void virtual_free(void *ptr, u32 size)`
 
 Releases memory.
 
-#### `void *virtual_alloc(void* ptr, u32 size);`
+#### `void *virtual_alloc(void* ptr, u32 size)`
 
 A convenience function to reserve and commit memory.
 
@@ -62,7 +62,7 @@ void *naked_woman = generate_naked_woman();
 bank_pop(naked_woman);
 ```
 
-#### `void bank_init(Bank *bank, u32 capacity);`
+#### `void bank_init(Bank *bank, u32 capacity)`
 
 Intializes an memory `bank` with given `capacity`.
 
@@ -70,19 +70,19 @@ Intializes an memory `bank` with given `capacity`.
 
 Resets the push pointer to zero, but keeps the memory.
 
-#### `void *bank_push(Bank *bank, u32 size);`
+#### `void *bank_push(Bank *bank, u32 size)`
 
 Pushes a block of given `size` to current pointer (and return pointer to it) and sets the pointer to the end of that block.
 
-#### `void bank_pop(Bank *bank, void *ptr);`
+#### `void bank_pop(Bank *bank, void *ptr)`
 
 Moves the `bank`s pointer back to `ptr`.
 
-#### `BankState bank_begin(Bank *bank);`
+#### `BankState bank_begin(Bank *bank)`
 
 Stores and returns the state of the `bank`.
 
-#### `void bank_end(BankState *state);`
+#### `void bank_end(BankState *state)`
 
 Restores the state of the `state.bank` to the state when the `bank_begin` was called.
 
@@ -90,5 +90,5 @@ Restores the state of the `state.bank` to the state when the `bank_begin` was ca
 
 File I/O provides two convenience functions to read and write binary files.
 
-void *file_read(const char *path, size_t *size);
-bool file_write(const char *path, void *ptr, size_t size);
+- `void *file_read(const char *path, size_t *size)`
+- `bool file_write(const char *path, void *ptr, size_t size)`
