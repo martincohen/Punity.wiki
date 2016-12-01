@@ -12,5 +12,6 @@ The most important things to keep in mind:
 - [[Memory|Memory]]
 - [[Assets|Assets]]
 - [[Drawing|Drawing]]
+- [[Entities|Entities]]
 - [[Input|Input]]
 - [[Window|Window]]
