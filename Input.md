@@ -42,10 +42,10 @@ Example for simple text input:
 
 ```cpp
 static char input[256];
-static int  input_length;
+static int  input_length = 0;
 if (CORE->key_text_length) {
     for (int i = 0;
-         i != CORE->key_text_length && input_length != array_count(input);
+         i != CORE->key_text_length && input_length != 254;
          ++i, ++input_length) {
          input[input_length] = CORE->key_text[i];
     }
