@@ -24,4 +24,4 @@ It is important to note that Punity is 8-bit, and uses indexed color table (or *
 
 Please note that Punity requires `lib/stb_vorbis.c` to load OGG files (no other formats are supported). Punity includes this file automatically if `PUN_USE_STB_VORBIS` is set to `1` (default).
 
-Sounds are automatically resampled during the playback to the current sample rate (though Punity tries to set it to 48kHz). Also, sounds are always decoded to raw samples when loaded with `sound_load_resource`, so long audio files might need a lot of memory in `CORE->storage` (see [Memory](https://github.com/martincohen/Punity/wiki/Memory)).
+Sounds are automatically resampled during the playback to the current sample rate (though Punity tries to set it to 48kHz). Also, sounds are always decoded to raw samples when loaded with `sound_load_resource`, so long audio files might need a lot of memory in `CORE->storage` (see [[Memory|Memory]]).
