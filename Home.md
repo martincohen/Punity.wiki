@@ -6,9 +6,9 @@ The most important things to keep in mind:
 
 # Documentation
 
-[[Building|Building]]
-[[Memory|Memory]]
-[[Assets|Assets]]
-[[Drawing|Drawing]]
-[[Input|Input]]
-[[Window|Window]]
+- [[Building|Building]]
+- [[Memory|Memory]]
+- [[Assets|Assets]]
+- [[Drawing|Drawing]]
+- [[Input|Input]]
+- [[Window|Window]]
