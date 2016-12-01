@@ -4,9 +4,9 @@ Use `build.bat` from *Visual Studio Command Prompt* (or with `vcvarsall.bat` env
 - `gcc` - Builds with *MinGW GCC*.
 - `debug` - Builds debug version (default).
 - `release` - Builds release version.
-- `sdl` - Builds with SDL2 runtime.
-- `lunity` - Builds Lunity executable.
-- `luajit` - Builds Lunity with LuaJIT.
+- `sdl` - Builds with SDL2 runtime. (experimental)
+- `lunity` - Builds Lunity executable. (experimental)
+- `luajit` - Builds Lunity with LuaJIT. (experimental)
 
 Every other word specifies the base name of a target (the default target is set to `main`). For example `build example-platformer` builds `example-platformer.c` with `example-platformer.rc` resources, and outputs `bin/example-platformer.exe`.
 
