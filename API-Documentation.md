@@ -1,3 +1,5 @@
+**IMPORTANT:** The following documentation doesn't reflect current version of Punity and is incomplete. For more detailed information see `punity.h`.
+
 ## Memory
 
 ## Virtual memory (low-level)
