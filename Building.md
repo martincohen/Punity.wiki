@@ -70,4 +70,4 @@ Please replace `\"c:\\Program Files (x86)\\Microsoft Visual Studio 14.0\\VC\\vcv
 
 ## Debugging
 
-To debug with *Visual Studio*, run *Visual Studio Command Prompt* (or use `vcvarsall.bat`), `cd` to the `bin` directory and type `devenv main.exe` (where `main.exe` is your executable). Make sure you built your exe with `debug` and `cl` build argument. You can open your source with `Ctrl+O`, setup breakpoints and step through the source code.
+Setup your Visual Studio *Environment* (see above) and then simply run: `devenv bin/main.exe` (where `main.exe` is your executable). Make sure you built your exe with `debug` and `cl` build argument. When in Visual Studio, you can open your source with `Ctrl+O`, setup breakpoints and step through the source code.
