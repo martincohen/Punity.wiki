@@ -20,6 +20,6 @@ Some of the draw functions use properties set in `CORE->canvas`:
 
 ## Draw lists
 
-Along with standard [the painter's algorithm](https://en.wikipedia.org/wiki/Painter's_algorithm) drawing, Punity also supports deferred sorted drawing via draw list. All primitives (except for `pixel_draw`) are available. Function names are the same, but sport a `_push` suffix and one additional argument for `z` coordinate at the end. The lower `z`, the sooner the draw operation is made.
+Along with standard [painter's algorithm](https://en.wikipedia.org/wiki/Painter's_algorithm) drawing, Punity also supports deferred sorted drawing via draw list. All primitives (except for `pixel_draw`) are available. Function names are the same, but sport a `_push` suffix and one additional argument for `z` coordinate at the end. The lower `z`, the sooner the draw operation is made.
 
 By default, `CORE->draw_list` is used to store the draw commands. This draw list is automatically initialized and drawn each frame.
