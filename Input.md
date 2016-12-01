@@ -36,7 +36,9 @@ Text typed in the previous frame is available through:
 - `char CORE->key_text[8]`
 - `u8   CORE->key_text_length`
 
-If `PUN_TEXT_UNICODE` is set to `1`, the `CORE->key_text` uses `u32` instead of `char` and entire codepoints are provided. Example:
+If `PUN_TEXT_UNICODE` is set to `1`, the `CORE->key_text` uses `u32` instead of `char` and entire codepoints are provided. 
+
+Example for simple text input:
 
 ```cpp
 static char input[256];
