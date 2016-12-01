@@ -32,7 +32,7 @@ init()
 }
 ```
 
-The banks are not endless pits of memory, but are limited by their capacity set at compile-time. The two default banks use capacity set by `PUN_STACK_CAPACITY` and `PUN_STORAGE_CAPACITY` macros. For other banks, you are required to pass capacity to `bank_init`. Before you get scared, this is very common approach even in AAA games: Everything has a maximum size it has to fit into. Consider following:
+**The banks are not endless pits of memory, but are limited by their capacity set at compile-time.** The two default banks use capacity set by `PUN_STACK_CAPACITY` and `PUN_STORAGE_CAPACITY` macros. For other banks, you are required to pass capacity to `bank_init`. Before you get scared, this is very common approach even in AAA games: Everything has a maximum size it has to fit into. Consider following:
 
 - There is a maximum level size, or a maximum size of memory used for level representation.
 - There is a maximum to number of entities (enemies, players).
