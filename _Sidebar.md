@@ -1,4 +1,8 @@
+- [[Home|Home]]
 - [[Building|Building]]
+
+Getting started:
+
 - [[Memory|Memory]]
 - [[Assets|Assets]]
 - [[Drawing|Drawing]]
