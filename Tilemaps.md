@@ -48,11 +48,11 @@ int init() {
 }
 ```
 
-### Tiled Tilesets
+### Tiled's Tilesets
 
 The importer reads all the tilesets and their bitmaps. However, each bitmap is loaded only once (and reused). So it is not needed (not even recommended) to load tilesets yourself with `bitmap_load_resource` as that would result in duplicate bitmap data in memory which is usually not what you want. All variants of tilesets are supported: single-image tilesets, image collection tilesets and also both of those in external tileset variant.
 
-### Tiled Scene
+### Tiled's Scene
 
 The scene is an object representing a single map. `TiledScene` contains all the items (objects and tilemaps) but does not contain layers. Tiled's layers are largely ignored (although tilemap's layer is used to get the properties for the tilemap).
 
@@ -80,7 +80,7 @@ To iterate over the items in the `TiledScene` you can do this:
 
 However drawing directly from the `TiledScene` is not what you end up with. Usually you use the items in `TiledScene` as an original prototype to restore the scene's state (for example when the player restarts the game). More over, the `TiledScene` by itself can only provide tilemaps. What you want to do is to have a function that sets up `Scene` and `SceneEntities`, and perhaps even copies the tilemap to a distinct "runtime" version that is then set to the `Scene` to get collisions from.
 
-## Tiled Properties
+### Tiled's Custom Properties
 
 Currently no properties are being read (I'll be slowly adding support for custom properties that make sense in Punity (like tile edges)), but you can implement it by passing a callback function to the `tiledscene_load_resource`:
 
