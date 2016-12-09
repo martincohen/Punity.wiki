@@ -15,7 +15,4 @@ The most important things to keep in mind:
 - [[Entities|Entities]]
 - [[Input|Input]]
 - [[Window|Window]]
-
-# Addons
-
-- [[Tiled Format|TiledSupport]]
+- [[Tilemaps|Tilemaps]]
