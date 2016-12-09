@@ -121,4 +121,4 @@ The callback is called for various items that have the custom properties specifi
 - Every tilemap (tile layer). The `type` will be set to `TiledType_Item`, `data` will point to `TiledItem` struct, and it's type will be set to `TiledType_TileMap`.
 - Every object. The `type` will be set to `TiledType_Item`, `data` will point to `TiledItem` struct, and it's type will be set to `TiledType_Rectangle` or `TiledType_Image` (or other that might be added in the future).
 
-Thanks to this, and possibility to extend every struct specified, you can convert any custom properties to actual struct properties that can be efficiently read in runtime.
+Thanks to this, and possibility to extend every struct in Tiled importer or Punity, you can convert any custom properties to actual struct properties that can be efficiently read in runtime.
