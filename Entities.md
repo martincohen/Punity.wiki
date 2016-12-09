@@ -1,23 +1,11 @@
-Punity comes with it's own entity and collision system. The world is held in a `Scene`. Each `Scene` contains entities and a single collision tilemap. Tiles represent static objects, while entities represent movable objects.
+Punity comes with it's own entity and collision system. The world is held in a `Scene`. Each `Scene` contains entities and an optional pointer to a `TileMap`. Tiles represent static objects, while entities represent movable objects.
 
 You initialize scene like this:
 
 ```c++
 Scene scene;
-
-// Tilemap properties.
-int tilemap_tile_size = 8;
-int tilemap_width = 64;
-int tilemap_height = 64;
-
-// SpatialHash properties.
 int spatial_cell_size = 16;
-
-scene_init(&scene,
-    tilemap_tile_size,
-    tilemap_width,
-    tilemap_height,
-    spatial_cell_size);
+scene_init(&scene, spatial_cell_size);
 ```
 
 # Collision layers and masks
@@ -41,28 +29,9 @@ enum {
 
 # Tiles
 
-`SceneTile` represents a static object in the world and are stored in internal tilemap. You can set the tile's size (always square), tilemap's width and height in `scene_init()`. You can easily access the tile by:
+You can use a `TileMap` to provide static world colliders. Each `Tile` in `TileMap` contains a `layer` and also lowest 4 bits of `flags` are reserved for `Edge_*` flags that tell which sides of the tile are collidable. Note that `mask` is not needed here, as tiles never move.
 
-```c++
-SceneTile *tile = scene_tile(scene, x, y);
-```
-
-This will give you a pointer to a tile that you can change at any time. There are following properties in each tile:
-
-- `u8 edges` - Tells which sides of the tile are collidable using `Edge_*` flags. This is handy for one-way platforms where a player can jump up to a platform, but won't fall through it.
-- `i32 layer` - Tells to which collision group this tile belongs to (see above).
-
-Note that you can also extend the `SceneTile` struct and use it as your main tile object for other information you might need. Example:
-
-```c++
-#define PUN_SCENE_TILE_CUSTOM \
-    i32 my_custom_field; \
-    i32 my_other_custom_field;
-
-...
-
-#include "punity.h"
-```
+[[Read more about tiles and tilemaps.|Tilemaps]]
 
 # Entities
 
